@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LEO AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ================= TOP BAR ================= -->
+        <header class="top-bar">
+
+            <div class="brand">
+                <div class="brand-icon">🦁</div>
+
+                <div>
+                    <div class="brand-name">LEO</div>
+                    <div class="brand-subtitle">AI ASSISTANT</div>
+                </div>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="top-button">
+                    ❔ <span>Help</span>
+                </button>
+
+                <button class="top-button active">
+                    🏠 <span>Home</span>
+                </button>
+
+                <button class="icon-button" title="Settings">
+                    ⚙️
+                </button>
+
+                <button class="icon-button notification" title="Notifications">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= MAIN LAYOUT ================= -->
+        <div class="main-layout">
+
+
+            <!-- ================= LEFT SIDEBAR ================= -->
+            <aside class="sidebar">
+
+                <nav class="main-nav">
+
+                    <button class="nav-item active">
+                        <span class="nav-icon">💬</span>
+                        <span>Chat</span>
+                    </button>
+
+                    <button class="nav-item">
+                        <span class="nav-icon">✓</span>
+                        <span>Tasks</span>
+                    </button>
+
+                    <button class="nav-item">
+                        <span class="nav-icon">◉</span>
+                        <span>Memory</span>
+                    </button>
+
+                    <button class="nav-item">
+                        <span class="nav-icon">📖</span>
+                        <span>Knowledge Base</span>
+                    </button>
+
+                </nav>
+
+
+                <div class="sidebar-bottom">
+
+                    <button class="side-icon" title="Home">
+                        🏠
+                    </button>
+
+                    <button class="side-icon" title="Settings">
+                        ⚙️
+                    </button>
+
+                    <button class="side-icon" title="Notifications">
+                        🔔
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- ================= CENTER CONTENT ================= -->
+            <main class="center-panel">
+
+                <div class="hero">
+
+                    <!-- LEO CORE -->
+                    <div class="leo-core">
+
+                        <div class="energy-ring ring-one"></div>
+                        <div class="energy-ring ring-two"></div>
+                        <div class="energy-ring ring-three"></div>
+
+                        <div class="core-glow"></div>
+
+                        <div class="lion">
+                            🦁
+                        </div>
+
+                    </div>
+
+
+                    <!-- MAIN GREETING -->
+                    <h1>
+                        Hello, I am <span>LEO.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Your helpful AI companion
+                    </p>
+
+                    <p class="hero-question">
+                        How can I assist you today?
+                    </p>
+
+
+                    <!-- COMMAND INPUT -->
+                    <div class="command-box">
+
+                        <span class="command-icon">⌕</span>
+
+                        <input
+                            id="commandInput"
+                            type="text"
+                            placeholder="Ask Leo anything..."
+                            autocomplete="off"
+                        >
+
+                        <button id="sendButton" class="command-send">
+                            ➤
+                        </button>
+
+                    </div>
+
+
+                    <!-- VOICE CONTROLS -->
+                    <div class="voice-controls">
+
+                        <button id="talkButton" class="voice-button">
+                            🎤
+                            <span>TALK TO LEO</span>
+                        </button>
+
+                        <button id="stopButton" class="stop-button">
+                            ⏹
+                            <span>STOP</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div class="leo-status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="leoStatus">
+                            STANDBY
+                        </span>
+
+                        <span class="status-divider">•</span>
+
+                        <span id="leoSubStatus">
+                            Waiting for command...
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+
+            <!-- ================= CHAT LOG ================= -->
+            <aside class="chat-panel">
+
+                <div class="chat-header">
+
+                    <div class="chat-title">
+                        💬 Chat Log
+                    </div>
+
+                    <button class="chat-close">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="conversationLog"
+                    class="conversation-log"
+                >
+                </div>
+
+
+                <!-- ACTIVITY -->
+                <div class="activity-section">
+
+                    <div class="activity-title">
+                        ACTIVITY
+                    </div>
+
+                    <div
+                        id="activityLog"
+                        class="activity-log"
+                    >
+
+                        <div class="activity-entry">
+
+                            <span class="activity-time">
+                                --:--
+                            </span>
+
+                            <span>
+                                LEO system initialized.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- ================= SYSTEM STATUS ================= -->
+        <footer class="system-bar">
+
+            <div class="system-item">
+                <span class="system-label">SYSTEM</span>
+                <span class="system-value online">
+                    <span class="status-dot"></span>
+                    <span id="systemStatus">ONLINE</span>
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span class="system-label">AI CORE</span>
+                <span class="system-value">
+                    GROQ
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span class="system-label">VOICE</span>
+                <span class="system-value">
+                    READY
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span class="system-label">LEO</span>
+                <span class="system-value">
+                    ACTIVE
+                </span>
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
